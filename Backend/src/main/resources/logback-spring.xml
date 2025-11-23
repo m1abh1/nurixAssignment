@@ -1,0 +1,18 @@
+<configuration>
+
+    <!-- Resolve host name -->
+    <property name="HOSTNAME" value="${HOSTNAME:-${COMPUTERNAME:-unknown-host}}" />
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [host=%X{HOSTNAME}] [T=%thread] [contextId=%X{contextId}] [L=%-5level] [msg=%msg]%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+</configuration>
